@@ -1,5 +1,5 @@
 import { EventCardRepository } from "@/lib/data/events/repository";
-import { EventCard } from "@/lib/data/events/types";
+import { type EventCard } from "@/lib/data/events/types";
 
 export const mapToEventCard = ({
   _count,

@@ -22,7 +22,7 @@ function renderFunction(filterType: FilterType) {
     case "status":
       return <StatusFilter />;
     default:
-      return null;
+      return filterType;
   }
 }
 

@@ -18,12 +18,18 @@ export default function ToggleGroup({
   return (
     <div className="flex flex-wrap items-center gap-x-2 my-4 first:mt-0">
       {includeAll && (
-        <Toggle variant="purple" aria-label="Toggle large" size="lg">
+        <Toggle
+          className={"cursor-pointer"}
+          variant="purple"
+          aria-label="Toggle large"
+          size="lg"
+        >
           Wszystkie
         </Toggle>
       )}
       {elements.map(({ id, name, count }) => (
         <Toggle
+          className={"cursor-pointer"}
           disabled={count === 0}
           key={id}
           variant="purple"

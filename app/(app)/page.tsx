@@ -1,3 +1,4 @@
+import type { EventCard } from "@/lib/data/events/types";
 import { getPublishedEvents } from "@/lib/data/events/service";
 import TitlePageHeader from "@/components/layout/page-header/title-page-header";
 import EventFilters from "@/components/shared/event-filters/event-filters";
@@ -14,7 +15,15 @@ export default async function Events() {
       }
     >
       <EventFilters />
-      <EventCardList eventCards={eventCards} />
+      <EventCardList
+        eventCards={eventCards}
+        actions={(eventCard: EventCard) => {
+          //TODO: unsign action as an additional condition
+          return eventCard.occupiedPlaces === eventCard.maxPlaces
+            ? ["view", "join"]
+            : ["view", "register"];
+        }}
+      />
     </TitlePageHeader>
   );
 }

@@ -6,7 +6,6 @@ export const findPublishedEvents = () => {
     where: {
       status: EventStatus.PUBLISHED,
     },
-
     select: {
       id: true,
       title: true,

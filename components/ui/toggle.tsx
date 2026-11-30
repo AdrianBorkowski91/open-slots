@@ -12,7 +12,7 @@ const toggleVariants = cva(
         default: "bg-transparent",
         outline: "border border-input bg-transparent hover:bg-muted",
         purple:
-          "bg-purple-200 text-black hover:bg-purple-100 hover:text-black aria-pressed:bg-purple-900 aria-pressed:text-white disabled:bg-muted",
+          "bg-purple-200 text-purple-800 hover:bg-purple-300 hover:text-purple-800 aria-pressed:bg-purple-800 aria-pressed:text-white disabled:bg-muted",
       },
       size: {
         default:
