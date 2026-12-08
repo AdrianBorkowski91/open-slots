@@ -7,25 +7,29 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-interface SelectOption {
+interface SelectOption<K> {
   label: string;
-  value: string;
+  value: K;
 }
 
-interface SelectIconProps {
+interface SelectIconProps<K> {
   icon: LucideIcon;
-  selectOptions: SelectOption[];
+  selectOptions: readonly SelectOption<K>[];
+  placeholder?: string;
+  defaultValue?: NoInfer<K>;
 }
 
-export default function SelectIcon({
+export default function SelectIcon<K extends string>({
   icon: Icon,
   selectOptions,
-}: SelectIconProps) {
+  placeholder = "",
+  defaultValue,
+}: SelectIconProps<K>) {
   return (
-    <Select items={selectOptions}>
+    <Select items={selectOptions} defaultValue={defaultValue}>
       <SelectTrigger className="w-full">
         <Icon className="size-4" />
-        <SelectValue placeholder="Lokalizacja" />
+        <SelectValue placeholder={placeholder} />
       </SelectTrigger>
 
       <SelectContent>

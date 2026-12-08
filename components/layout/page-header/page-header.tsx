@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getInitials } from "@/lib/utils/initials";
 
 interface PageHeaderProps {
   heading: ReactNode;
@@ -22,7 +23,7 @@ export default function PageHeader({ heading, children }: PageHeaderProps) {
               src="https://github.com/pranathip.png"
               alt="@pranathip"
             />
-            <AvatarFallback>PP</AvatarFallback>
+            <AvatarFallback>{getInitials("Puszkin Białoruski")}</AvatarFallback>
           </Avatar>
         </Link>
       </header>

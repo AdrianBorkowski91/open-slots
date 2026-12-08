@@ -34,7 +34,7 @@ export default function EventFilters({
       {renderFunction(filterType)}
       <Separator />
       <div className={`mt-4 grid grid-cols-12 gap-4`}>
-        <div className={`col-span-7 `}>
+        <div className={`col-span-7`}>
           <SearchFilter />
         </div>{" "}
         <div className={`col-span-2`}>

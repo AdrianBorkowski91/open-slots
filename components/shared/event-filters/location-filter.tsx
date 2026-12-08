@@ -11,5 +11,11 @@ const locationOptions = [
 ];
 
 export default function LocationFilter() {
-  return <SelectIcon icon={MapPin} selectOptions={locationOptions} />;
+  return (
+    <SelectIcon
+      placeholder="Lokalizacja"
+      icon={MapPin}
+      selectOptions={locationOptions}
+    />
+  );
 }

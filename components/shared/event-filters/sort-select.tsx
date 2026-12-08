@@ -9,5 +9,11 @@ const sortOptions = [
 ];
 
 export default function SortSelect() {
-  return <SelectIcon icon={ArrowDownUp} selectOptions={sortOptions} />;
+  return (
+    <SelectIcon
+      defaultValue={"date-asc"}
+      icon={ArrowDownUp}
+      selectOptions={sortOptions}
+    />
+  );
 }

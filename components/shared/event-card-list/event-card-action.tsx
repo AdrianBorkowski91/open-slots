@@ -1,26 +1,28 @@
-import { ActionConfig } from "@/components/shared/event-card-list/event-card-actions.config";
+import { ActionConfig } from "@/components/shared/event-card-list/event-card-action.config";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import EventCardDialog from "@/components/shared/event-card-list/event-card-dialog";
 
-type EventCardActionProps = ActionConfig & { id: string };
+export type EventCardActionProps = ActionConfig & { id: string; title: string };
 
-export default function EventCardAction({
-  id,
-  icon: Icon,
-  label,
-  variant,
-  action,
-}: EventCardActionProps) {
-  return (
-    <Button
-      variant={variant}
-      className={"cursor-pointer"}
-      nativeButton={action[0] !== "href"}
-      title={label}
-      render={action[0] === "href" ? <Link href={action[1](id)} /> : undefined}
-    >
-      <Icon className="size-4" />
-      {label}
-    </Button>
-  );
+export default function EventCardAction(props: EventCardActionProps) {
+  const { id, icon: Icon, label, variant, action } = props;
+
+  if (action[0] === "href")
+    return (
+      <>
+        <Button
+          variant={variant}
+          className={"cursor-pointer"}
+          nativeButton={false}
+          title={label}
+          render={<Link href={action[1](id)} />}
+        >
+          <Icon className="size-4" />
+          {label}
+        </Button>
+      </>
+    );
+
+  return <EventCardDialog {...props} />;
 }

@@ -10,33 +10,28 @@ import {
   ItemTitle,
 } from "@/components/ui/item";
 import MetaData from "@/components/shared/meta-data/meta-data";
-import EventCardAction from "@/components/shared/event-card-list/event-card-action";
-import {
-  EVENT_CARD_ACTIONS_CONFIG,
-  EventCardActionType,
-} from "@/components/shared/event-card-list/event-card-actions.config";
+import { EVENT_CARD_ACTIONS_CONFIG } from "@/components/shared/event-card-list/event-card-action.config";
 import { EVENT_THUMBNAIL_PLACEHOLDER_URL } from "@/lib/consts";
 import { formatDate } from "@/lib/utils/date";
+import EventCardStatus from "@/components/shared/event-card-list/event-card-status";
+import getAvailableEventActions from "@/components/shared/event-card-list/event-card-action.utils";
+import EventCardAction from "@/components/shared/event-card-list/event-card-action";
+import OrganizerProfile from "@/components/shared/organizer-profile/organizer-profile";
 
-export type EventCardActions =
-  EventCardActionType[] | ((event: EventCard) => EventCardActionType[]);
-
-interface EventCardItemProps {
+export interface EventCardItemProps {
   eventCard: EventCard;
-  actions: EventCardActions;
 }
 
-export default function EventCardItem({
-  eventCard,
-  actions,
-}: EventCardItemProps) {
-  const eventActions =
-    typeof actions === "function" ? actions(eventCard) : [...actions];
+export default function EventCardItem({ eventCard }: EventCardItemProps) {
   return (
-    <Item variant="outline" className={"gap-6"} title={eventCard.title}>
+    <Item
+      variant="outline"
+      className={"gap-6 flex-col md:flex-row"}
+      title={eventCard.title}
+    >
       <ItemMedia
         variant={"image"}
-        className="relative object-cover aspect-8/3 overflow-hidden rounded-md w-[30%] h-auto  "
+        className="relative object-cover aspect-8/3 overflow-hidden rounded-md w-[30%] h-auto"
       >
         <Image
           src={eventCard.thumbnailUrl ?? EVENT_THUMBNAIL_PLACEHOLDER_URL}
@@ -46,7 +41,7 @@ export default function EventCardItem({
         />
       </ItemMedia>
 
-      <ItemContent className={"flex flex-col gap-"}>
+      <ItemContent className={"flex flex-col gap-4"}>
         <ItemTitle className="text-xl font-bold">{eventCard.title}</ItemTitle>
         <ItemDescription>{eventCard.shortDescription}</ItemDescription>
         <MetaData
@@ -66,15 +61,27 @@ export default function EventCardItem({
             },
           ]}
         />
+        <OrganizerProfile
+          image={eventCard.organizer.avatarUrl}
+          name={eventCard.organizer.name}
+        />
       </ItemContent>
       <ItemActions>
-        {eventActions.map((action) => (
-          <EventCardAction
-            id={"id"}
-            key={action}
-            {...EVENT_CARD_ACTIONS_CONFIG[action]}
-          />
-        ))}
+        <div className={"flex flex-col gap-3 items-end"}>
+          {eventCard.mode !== "readOnly" && (
+            <EventCardStatus eventCardStatusData={eventCard} />
+          )}
+          <div className={"flex gap-2 "}>
+            {getAvailableEventActions(eventCard).map((action) => (
+              <EventCardAction
+                id={eventCard.id}
+                title={eventCard.title}
+                key={action}
+                {...EVENT_CARD_ACTIONS_CONFIG[action]}
+              />
+            ))}
+          </div>
+        </div>
       </ItemActions>
     </Item>
   );

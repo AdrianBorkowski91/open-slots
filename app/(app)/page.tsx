@@ -1,8 +1,8 @@
-import type { EventCard } from "@/lib/data/events/types";
 import { getPublishedEvents } from "@/lib/data/events/service";
 import TitlePageHeader from "@/components/layout/page-header/title-page-header";
 import EventFilters from "@/components/shared/event-filters/event-filters";
 import EventCardList from "@/components/shared/event-card-list/event-card-list";
+import CardsPagination from "@/components/shared/cards-pagination/cards-pagination";
 
 export default async function Events() {
   const eventCards = await getPublishedEvents();
@@ -15,15 +15,8 @@ export default async function Events() {
       }
     >
       <EventFilters />
-      <EventCardList
-        eventCards={eventCards}
-        actions={(eventCard: EventCard) => {
-          //TODO: unsign action as an additional condition
-          return eventCard.occupiedPlaces === eventCard.maxPlaces
-            ? ["view", "join"]
-            : ["view", "register"];
-        }}
-      />
+      <EventCardList eventCards={eventCards} />
+      <CardsPagination currentPage={2} />
     </TitlePageHeader>
   );
 }

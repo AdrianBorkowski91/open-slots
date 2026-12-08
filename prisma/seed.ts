@@ -8,6 +8,7 @@ import {
   PrismaClient,
 } from "@/lib/generated/prisma/client";
 import bcrypt from "bcryptjs";
+import { MOCK_USER_ID } from "@/lib/data/events/repository";
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL!,
@@ -403,7 +404,7 @@ async function main() {
       waitlistedCount: 0,
     },
     {
-      organizerId: anna.id,
+      organizerId: piotr.id,
       status: EventStatus.PUBLISHED,
       title: "Warsztaty UX/UI",
       categoryId: getCategoryId("Edukacja"),
@@ -634,7 +635,9 @@ async function main() {
       await tx.agendaElement.deleteMany();
       await tx.event.deleteMany();
 
+      let i = 1;
       for (const eventData of events) {
+        i++;
         const { registeredCount, waitlistedCount, ...data } = eventData;
 
         const event = await tx.event.create({
@@ -651,7 +654,11 @@ async function main() {
 
         // REGISTRATIONS
         const selectedParticipants = allParticipants
-          .filter((user) => user.id !== event.organizerId)
+          .filter(
+            (user) =>
+              user.id !== event.organizerId ||
+              (user.id !== MOCK_USER_ID && i % 2 === 0),
+          ) //TODO : Delete Mock
           .slice(0, registeredCount + waitlistedCount);
 
         const registrationStart =
