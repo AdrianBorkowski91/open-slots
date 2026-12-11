@@ -1,7 +1,7 @@
 import { getPublishedEvents } from "@/lib/data/events/service";
 import TitlePageHeader from "@/components/layout/page-header/title-page-header";
-import EventFilters from "@/components/shared/event-filters/event-filters";
-import EventCardList from "@/components/shared/event-card-list/event-card-list";
+import EventFilters from "@/components/events/event-filters/event-filters";
+import EventCardList from "@/components/events/event-card-list/event-card-list";
 import CardsPagination from "@/components/shared/cards-pagination/cards-pagination";
 
 export default async function Events() {

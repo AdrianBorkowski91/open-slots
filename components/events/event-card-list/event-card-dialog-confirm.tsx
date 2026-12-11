@@ -1,7 +1,7 @@
 "use client";
 
 import { toast } from "sonner";
-import type { ToastSuccess } from "@/components/shared/event-card-list/event-card-action.config";
+import type { ToastSuccess } from "@/components/events/event-card-list/event-card-action.config";
 import { Button } from "@/components/ui/button";
 
 interface EventCardDialogConfirmProps {

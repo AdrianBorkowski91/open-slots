@@ -1,7 +1,7 @@
-import { ActionConfig } from "@/components/shared/event-card-list/event-card-action.config";
+import { ActionConfig } from "@/components/events/event-card-list/event-card-action.config";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import EventCardDialog from "@/components/shared/event-card-list/event-card-dialog";
+import EventCardDialog from "@/components/events/event-card-list/event-card-dialog";
 
 export type EventCardActionProps = ActionConfig & { id: string; title: string };
 

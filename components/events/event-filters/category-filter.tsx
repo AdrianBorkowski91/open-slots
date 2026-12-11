@@ -1,4 +1,6 @@
-import ToggleGroup, { ToggleElement } from "@/components/shared/toggle-group";
+import ToggleGroup, {
+  ToggleElement,
+} from "@/components/shared/toggle-group/toggle-group";
 
 const categories: ToggleElement[] = [
   { id: 1, name: "Warsztaty", count: 5 },

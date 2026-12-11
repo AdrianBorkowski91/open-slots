@@ -1,4 +1,4 @@
-import type { EventCardActionType } from "@/components/shared/event-card-list/event-card-action.config";
+import type { EventCardActionType } from "@/components/events/event-card-list/event-card-action.config";
 import type { EventCard } from "@/lib/data/events/types";
 import { EventStatus } from "@/lib/generated/prisma/enums";
 

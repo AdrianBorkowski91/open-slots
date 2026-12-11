@@ -10,13 +10,13 @@ import {
   ItemTitle,
 } from "@/components/ui/item";
 import MetaData from "@/components/shared/meta-data/meta-data";
-import { EVENT_CARD_ACTIONS_CONFIG } from "@/components/shared/event-card-list/event-card-action.config";
+import { EVENT_CARD_ACTIONS_CONFIG } from "@/components/events/event-card-list/event-card-action.config";
 import { EVENT_THUMBNAIL_PLACEHOLDER_URL } from "@/lib/consts";
 import { formatDate } from "@/lib/utils/date";
-import EventCardStatus from "@/components/shared/event-card-list/event-card-status";
-import getAvailableEventActions from "@/components/shared/event-card-list/event-card-action.utils";
-import EventCardAction from "@/components/shared/event-card-list/event-card-action";
-import OrganizerProfile from "@/components/shared/organizer-profile/organizer-profile";
+import EventCardStatus from "@/components/events/event-card-list/event-card-status";
+import getAvailableEventActions from "@/components/events/event-card-list/event-card-action.utils";
+import EventCardAction from "@/components/events/event-card-list/event-card-action";
+import OrganizerProfile from "@/components/events/organizer-profile/organizer-profile";
 
 export interface EventCardItemProps {
   eventCard: EventCard;
@@ -26,22 +26,22 @@ export default function EventCardItem({ eventCard }: EventCardItemProps) {
   return (
     <Item
       variant="outline"
-      className={"gap-6 flex-col md:flex-row"}
+      className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-[30%_minmax(0,1fr)_20rem] gap-6"
       title={eventCard.title}
     >
       <ItemMedia
         variant={"image"}
-        className="relative object-cover aspect-8/3 overflow-hidden rounded-md w-[30%] h-auto"
+        className="relative self-stretch min-h-[15rem] overflow-hidden rounded-md w-full lg:row-span-2 2xl:row-span-1"
       >
         <Image
           src={eventCard.thumbnailUrl ?? EVENT_THUMBNAIL_PLACEHOLDER_URL}
           alt={eventCard.title}
           width={300}
-          height={200}
+          height={240}
         />
       </ItemMedia>
 
-      <ItemContent className={"flex flex-col gap-4"}>
+      <ItemContent className="flex flex-col gap-2 w-full min-w-0">
         <ItemTitle className="text-xl font-bold">{eventCard.title}</ItemTitle>
         <ItemDescription>{eventCard.shortDescription}</ItemDescription>
         <MetaData
@@ -66,8 +66,8 @@ export default function EventCardItem({ eventCard }: EventCardItemProps) {
           name={eventCard.organizer.name}
         />
       </ItemContent>
-      <ItemActions>
-        <div className={"flex flex-col gap-3 items-end"}>
+      <ItemActions className="w-full lg:col-start-2 2xl:col-start-3 2xl:col-span-1">
+        <div className="flex gap-3 items-end flex-col lg:flex-row lg:items-center lg:justify-end w-full">
           {eventCard.mode !== "readOnly" && (
             <EventCardStatus eventCardStatusData={eventCard} />
           )}

@@ -8,7 +8,7 @@ interface MetaDataProps {
 
 export default function MetaData({ items }: MetaDataProps) {
   return (
-    <div className={"flex divide-x font-medium"}>
+    <div className="flex flex-col font-medium xl:flex-row xl:divide-x">
       {items.map((item, index) => (
         <MetaItem {...item} key={index} />
       ))}

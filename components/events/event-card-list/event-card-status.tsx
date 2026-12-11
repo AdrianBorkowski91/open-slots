@@ -3,7 +3,7 @@ import type {
   ParticipantEventCard,
 } from "@/lib/data/events/types";
 import { Badge } from "@/components/ui/badge";
-import { EVENT_CARD_STATUSES_CONFIG } from "@/components/shared/event-card-list/event-card-status.config";
+import { EVENT_CARD_STATUSES_CONFIG } from "@/components/events/event-card-list/event-card-status.config";
 
 interface EventCardStatusProps {
   eventCardStatusData: Readonly<

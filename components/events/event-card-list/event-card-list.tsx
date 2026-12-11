@@ -1,5 +1,5 @@
 import type { ParticipantEventCard } from "@/lib/data/events/types";
-import EventCardItem from "@/components/shared/event-card-list/event-card-item";
+import EventCardItem from "@/components/events/event-card-list/event-card-item";
 
 interface EventCardListProps {
   eventCards: ParticipantEventCard[];

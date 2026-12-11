@@ -1,5 +1,5 @@
 import { ArrowDownUp } from "lucide-react";
-import SelectIcon from "@/components/shared/select-icon";
+import SelectIcon from "@/components/shared/select-icon/select-icon";
 
 const sortOptions = [
   { value: "date-asc", label: "Data ↑" },

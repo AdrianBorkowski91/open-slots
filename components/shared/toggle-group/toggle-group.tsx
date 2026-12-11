@@ -16,7 +16,7 @@ export default function ToggleGroup({
   includeAll = true,
 }: ToggleGroupProps) {
   return (
-    <div className="flex flex-wrap items-center gap-x-2 my-4 first:mt-0">
+    <div className="flex flex-wrap items-center gap-2 my-4 first:mt-0">
       {includeAll && (
         <Toggle
           className={"cursor-pointer"}

@@ -36,7 +36,7 @@ export default function DatePickerWithRange() {
           render={
             <Button
               variant="outline"
-              className="justify-start px-2.5 font-normal h-10"
+              className="justify-start px-2.5 font-normal h-10 truncate"
             >
               <CalendarIcon data-icon="inline-start" />
               {date?.from ? (

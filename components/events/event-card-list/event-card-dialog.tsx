@@ -1,4 +1,4 @@
-import type { EventCardActionProps } from "@/components/shared/event-card-list/event-card-action";
+import type { EventCardActionProps } from "@/components/events/event-card-list/event-card-action";
 import {
   Dialog,
   DialogClose,
@@ -10,7 +10,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import EventCardDialogConfirm from "@/components/shared/event-card-list/event-card-dialog-confirm";
+import EventCardDialogConfirm from "@/components/events/event-card-list/event-card-dialog-confirm";
 
 export default function EventCardDialog({
   title,

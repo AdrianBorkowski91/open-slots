@@ -1,4 +1,6 @@
-import ToggleGroup, { ToggleElement } from "@/components/shared/toggle-group";
+import ToggleGroup, {
+  ToggleElement,
+} from "@/components/shared/toggle-group/toggle-group";
 
 const registrationStatuses: ToggleElement[] = [
   { id: 1, name: "Moje zapisy", count: 5 },

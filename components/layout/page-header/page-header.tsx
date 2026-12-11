@@ -13,7 +13,7 @@ export default function PageHeader({ heading, children }: PageHeaderProps) {
     <div>
       <header
         className={
-          "flex justify-between gap-6 w-full p-6 bg-purple-25 border-b-2 border-zinc-100"
+          "flex justify-between gap-6 w-full p-4 bg-purple-25 border-b-2 border-zinc-100"
         }
       >
         <div>{heading}</div>
@@ -27,7 +27,7 @@ export default function PageHeader({ heading, children }: PageHeaderProps) {
           </Avatar>
         </Link>
       </header>
-      <main className={"p-6"}>{children}</main>
+      <main className={"p-4"}>{children}</main>
     </div>
   );
 }

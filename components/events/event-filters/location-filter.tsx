@@ -1,5 +1,5 @@
 import { MapPin } from "lucide-react";
-import SelectIcon from "@/components/shared/select-icon";
+import SelectIcon from "@/components/shared/select-icon/select-icon";
 
 const locationOptions = [
   { value: "all", label: "Wszystkie" },
