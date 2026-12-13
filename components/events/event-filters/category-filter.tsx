@@ -1,5 +1,5 @@
 import ToggleGroup, {
-  ToggleElement,
+  type ToggleElement,
 } from "@/components/shared/toggle-group/toggle-group";
 
 const categories: ToggleElement[] = [

@@ -1,6 +1,6 @@
-import { Prisma } from "@/lib/generated/prisma/client";
-import { eventCardSelect } from "@/lib/data/events/repository";
-import { EventStatus } from "@/lib/generated/prisma/enums";
+import type { Prisma } from "@/lib/generated/prisma/client";
+import type { eventCardSelect } from "@/lib/data/events/repository";
+import type { EventStatus } from "@/lib/generated/prisma/enums";
 
 export type ReadOnlyEventCard = Omit<
   Prisma.EventGetPayload<{

@@ -1,5 +1,3 @@
-import { loginAction } from "@/actions/auth/login.action";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,6 +8,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { loginAction } from "@/actions/auth/login.action";
 
 export default function LoginForm() {
   return (

@@ -3,7 +3,7 @@
 import { startTransition, useEffect, useState } from "react";
 import { addDays, format } from "date-fns";
 import { pl } from "react-day-picker/locale/pl";
-import { DateRange } from "react-day-picker";
+import type { DateRange } from "react-day-picker";
 import { CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";

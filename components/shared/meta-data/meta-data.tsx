@@ -1,5 +1,5 @@
 import MetaItem, {
-  MetaItemProps,
+  type MetaItemProps,
 } from "@/components/shared/meta-data/meta-item";
 
 interface MetaDataProps {

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/data/db/connection";
 import { EventStatus } from "@/lib/generated/prisma/enums";
-import { Prisma } from "@/lib/generated/prisma/client";
+import type { Prisma } from "@/lib/generated/prisma/client";
 
 //piotr.wisniewski@example.com
 export const MOCK_USER_ID = "cmwujj71k000hf8hlz6n9e7ef";

@@ -1,9 +1,9 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import PageHeader from "@/components/layout/page-header/page-header";
 
 interface TitlePageHeaderProps {
   title: string;
-  description: string;
+  description: ReactNode;
   children: ReactNode;
 }
 

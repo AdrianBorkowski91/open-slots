@@ -34,7 +34,11 @@ export const EVENT_CARD_ACTIONS_CONFIG = {
     label: "Zobacz",
     icon: Eye,
     variant: "outline",
-    action: ["href", (id: string) => `/events/${id}`],
+    action: [
+      "href",
+      (id: string, title: string) =>
+        `/events/${id}?title=${encodeURIComponent(title)}`,
+    ],
     dialog: null,
     toastSuccess: null,
   },

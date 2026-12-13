@@ -1,5 +1,5 @@
-import React, { ReactElement } from "react";
-import { LucideIcon } from "lucide-react/types";
+import type { ReactElement } from "react";
+import type { LucideIcon } from "lucide-react";
 
 export interface MetaItemProps {
   icon: LucideIcon;

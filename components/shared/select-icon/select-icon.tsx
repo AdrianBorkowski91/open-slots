@@ -1,4 +1,4 @@
-import { LucideIcon } from "lucide-react/types";
+import type { LucideIcon } from "lucide-react";
 import {
   Select,
   SelectContent,
