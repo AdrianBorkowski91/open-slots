@@ -10,7 +10,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "OpenSlots",
-  description: "Discover, organize, and register for events in one place.",
+  description:
+    "Odkrywaj wydarzenia, organizuj je i zapisuj się na nie – wszystko w jednym miejscu.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

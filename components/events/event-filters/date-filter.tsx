@@ -13,6 +13,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import formatDateRange from "@/components/events/event-filters/date-filter.utils";
 
 export default function DatePickerWithRange() {
   const [date, setDate] = useState<DateRange | undefined>();
@@ -39,18 +40,7 @@ export default function DatePickerWithRange() {
               className="justify-start px-2.5 font-normal h-10 truncate"
             >
               <CalendarIcon data-icon="inline-start" />
-              {date?.from ? (
-                date.to ? (
-                  <>
-                    {format(date.from, "dd.MM.y", { locale: pl })} -{" "}
-                    {format(date.to, "dd.MM.y", { locale: pl })}
-                  </>
-                ) : (
-                  format(date.from, "dd.MM.y", { locale: pl })
-                )
-              ) : (
-                <span>Pick a date</span>
-              )}
+              {formatDateRange()}
             </Button>
           }
         />

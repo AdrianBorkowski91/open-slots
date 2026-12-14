@@ -37,9 +37,7 @@ export default function EventCardDialog({
           <DialogTitle>{dialog.title}</DialogTitle>
           <DialogDescription>{dialog.message(title)}</DialogDescription>
         </DialogHeader>
-        <div className="flex items-center gap-2">
-          <div className="grid flex-1 gap-2"></div>
-        </div>
+
         <DialogFooter className="sm:justify-start">
           <DialogClose
             render={

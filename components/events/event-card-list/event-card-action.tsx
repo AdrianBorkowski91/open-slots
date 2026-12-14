@@ -10,18 +10,16 @@ export default function EventCardAction(props: EventCardActionProps) {
 
   if (action[0] === "href")
     return (
-      <>
-        <Button
-          variant={variant}
-          className={"cursor-pointer"}
-          nativeButton={false}
-          title={label}
-          render={<Link href={action[1](id, title)} />}
-        >
-          <Icon className="size-4" />
-          {label}
-        </Button>
-      </>
+      <Button
+        variant={variant}
+        className={"cursor-pointer"}
+        nativeButton={false}
+        title={label}
+        render={<Link href={action[1](id, title)} />}
+      >
+        <Icon className="size-4" />
+        {label}
+      </Button>
     );
 
   return <EventCardDialog {...props} />;

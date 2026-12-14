@@ -36,8 +36,9 @@ export default function EventCardItem({ eventCard }: EventCardItemProps) {
         <Image
           src={eventCard.thumbnailUrl ?? EVENT_THUMBNAIL_PLACEHOLDER_URL}
           alt={eventCard.title}
-          width={300}
-          height={240}
+          className="w-full h-auto"
+          fill
+          sizes="(min-width: 1536px) 30vw, (min-width: 1024px) 50vw, 100vw"
         />
       </ItemMedia>
 
@@ -48,13 +49,13 @@ export default function EventCardItem({ eventCard }: EventCardItemProps) {
           items={[
             {
               content: (
-                <time dateTime={eventCard.date.toDateString()}>
+                <time dateTime={eventCard.date.toISOString()}>
                   {formatDate(eventCard.date)}
                 </time>
               ),
-              icon: MapPin,
+              icon: Calendar,
             },
-            { content: eventCard.city.name, icon: Calendar },
+            { content: eventCard.city.name, icon: MapPin },
             {
               content: `${eventCard.occupiedPlaces} z ${eventCard.maxPlaces} miejsc`,
               icon: Users,
@@ -66,7 +67,7 @@ export default function EventCardItem({ eventCard }: EventCardItemProps) {
           name={eventCard.organizer.name}
         />
       </ItemContent>
-      <ItemActions className="w-full lg:col-start-2 2xl:col-start-3 2xl:col-span-1">
+      <ItemActions className="w-full lg:col-start-2 2xl:col-start-3">
         <div className="flex gap-3 items-end flex-col lg:flex-row lg:items-center lg:justify-end w-full">
           {eventCard.mode !== "readOnly" && (
             <EventCardStatus eventCardStatusData={eventCard} />

@@ -11,10 +11,10 @@ export default function OrganizerProfile({
   name,
 }: OrganizerProfileProps) {
   return (
-    <div className={"flex flex-row gap-2 items-center "}>
+    <div className="flex gap-2 items-center">
       <Avatar size="sm">
         {image && <AvatarImage src={image} alt={name} />}
-        <AvatarFallback> {getInitials(name)}</AvatarFallback>
+        <AvatarFallback>{getInitials(name)}</AvatarFallback>
       </Avatar>
       <p className="text-xs line-clamp-2 text-muted-foreground text-center">
         {name}

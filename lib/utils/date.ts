@@ -1,4 +1,4 @@
-export const formatDate = (date: Date) => {
+export function formatDate(date: Date) {
   return Intl.DateTimeFormat("pl-PL", {
     hour: "numeric",
     minute: "numeric",
@@ -6,4 +6,4 @@ export const formatDate = (date: Date) => {
     month: "short",
     year: "numeric",
   }).format(date);
-};
+}

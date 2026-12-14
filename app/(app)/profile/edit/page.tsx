@@ -4,8 +4,8 @@ import TitlePageHeader from "@/components/layout/page-header/title-page-header";
 export default function ProfileEditPage() {
   return (
     <TitlePageHeader
-      title="Profil i ustawienia"
-      description="Zarządzaj swoimi danymi i ustawieniami konta."
+      title="Edytuj profil"
+      description="Zaktualizuj swoje dane osobowe i informacje profilowe."
     >
       <DemoPageContent />
     </TitlePageHeader>
