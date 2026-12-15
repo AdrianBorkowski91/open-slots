@@ -11,12 +11,12 @@ interface EventsPageProps {
 export default function EventDetailsPage({ searchParams }: EventsPageProps) {
   return (
     <Suspense fallback={<div>Ładowanie wydarzenia...</div>}>
-      <EventDetails searchParams={searchParams} />
+      <EventDetailsPageContent searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function EventDetails({ searchParams }: EventsPageProps) {
+async function EventDetailsPageContent({ searchParams }: EventsPageProps) {
   const { title } = await searchParams;
 
   const eventTitle = typeof title === "string" ? title : "Szczegóły wydarzenia";

@@ -15,7 +15,7 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <Link href="/public" aria-label="OpenSlots – strona główna">
+        <Link href="/" aria-label="OpenSlots – strona główna">
           <Image
             src="/openslots-logo.svg"
             alt="OpenSlots logo"

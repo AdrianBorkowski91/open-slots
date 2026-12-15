@@ -32,15 +32,17 @@ export default function LoginForm() {
         <CardContent className="flex flex-col gap-y-2 my-2">
           <Field>
             <FieldLabel htmlFor="email">E-mail</FieldLabel>
-            <Input id="email" />
+            <Input name="email" id="email" />
           </Field>
           <Field>
             <FieldLabel htmlFor="password">Password</FieldLabel>
-            <Input id="password" />
+            <Input name="password" id="password" />
           </Field>
         </CardContent>
         <CardFooter>
-          <Button className="w-full">Zaloguj się</Button>
+          <Button type="submit" className="w-full">
+            Zaloguj się
+          </Button>
         </CardFooter>
       </Card>
     </form>
