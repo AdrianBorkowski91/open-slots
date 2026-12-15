@@ -11,7 +11,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <SidebarTrigger
         className="fixed bottom-6 right-6 z-40 size-12
-             rounded-full bg-primary text-primary-foreground md:hidden"
+             rounded-full bg-primary text-primary-foreground md:hidden "
       />
       <AppSidebar />
       <SidebarInset>
